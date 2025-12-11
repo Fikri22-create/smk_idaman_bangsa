@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class Teacher extends Model
+{
+    use SoftDeletes, HasFactory;
+
+     protected $fillable = [
+        'nama',
+        'email',
+        'jenis_kelamin',
+        'mapel',
+        'jabatan',
+        'password',
+    ];
+
+    public function notes()
+    {
+        return $this->hasMany(Note::class);
+    }
+}
+
